@@ -1,0 +1,25 @@
+import { Module } from '@nestjs/common';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { DATABASE_CONNECTION } from './database-connection';
+import { ConfigService } from '@nestjs/config';
+import { Pool } from 'pg';
+
+@Module({
+    providers: [
+        {
+            provide: DATABASE_CONNECTION,
+            useFactory: (configService: ConfigService) => {
+                // Here you would normally create and return your database connection
+                const pool = new Pool({
+                    connectionString: configService.getOrThrow<string>('DATABASE_URL'),
+                });
+                return drizzle(pool, {
+                    schema: {/* your schema here */},
+                }
+                );
+            }
+
+        }
+    ],
+})
+export class DatabaseModule {}
