@@ -15,10 +15,9 @@ import { Pool } from 'pg';
                 });
                 return drizzle(pool, {
                     schema: {/* your schema here */},
-                }
-                );
-            }
-
+                });
+            },
+            inject: [ConfigService],
         }
     ],
 })
