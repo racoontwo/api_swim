@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { DATABASE_CONNECTION } from './database-connection';
 import { ConfigService } from '@nestjs/config';
+import * as usersSchema from '../users/schema';
 import { Pool } from 'pg';
 
 @Module({
@@ -14,11 +15,14 @@ import { Pool } from 'pg';
                     connectionString: configService.getOrThrow<string>('DATABASE_URL'),
                 });
                 return drizzle(pool, {
-                    schema: {/* your schema here */},
+                    schema: {
+                        ...usersSchema,
+                    },
                 });
             },
             inject: [ConfigService],
         }
     ],
+    exports: [DATABASE_CONNECTION],
 })
 export class DatabaseModule {}
