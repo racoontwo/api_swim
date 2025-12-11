@@ -2,8 +2,9 @@ import { Module } from '@nestjs/common';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { DATABASE_CONNECTION } from './database-connection';
 import { ConfigService } from '@nestjs/config';
-import * as usersSchema from '../users/schema';
 import { Pool } from 'pg';
+import * as postsSchema from 'src/posts/schema';
+import * as usersSchema from '../users/schema';
 
 @Module({
     providers: [
@@ -17,6 +18,7 @@ import { Pool } from 'pg';
                 return drizzle(pool, {
                     schema: {
                         ...usersSchema,
+                        ...postsSchema,
                     },
                 });
             },
