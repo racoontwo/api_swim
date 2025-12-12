@@ -1,24 +1,19 @@
 
-Using Docker as to support a database in which the ORM can write/read to. I haven't worked with Postgres before but found a good connection with Drizzle and Postgres.
+Hi Anders, 
 
-Creating database modules that we can later inject into our other files supports decoupling, DRY code.
+I've chosen to write this in English as it is falling more naturally when I'm speaking and thinking about code. I suppose this could also be beneficial in the case of this assignment and for future references.
 
-Create a single database connection that the entire app can share.
+First off I'm thinking of how to set up the backend api logic and connection to database. These will be two separate parts so I'm thinking of using a docker container for the database at least (this could probably be done for the whole app, but in terms of this small assignment I've chosen to only apply it for the database as it is my first time exploring PostGres, and also Drizzle and NestJS). Anyway it is similar to ORM frameworks of Doctrine in PHP, which I've used before and suppose it follows the same logic which is making the production of "modules" and simplyfying the interaction with the database. I also find that it helps reducing the repetitive iterations and workload when scaling up. 
 
-Using Drizzle ORM as to define our schemas and avoid misspells.
+Creating database modules separated from the backend logic so that we can later inject into our other files supports decoupling, DRY code, and makes it easier for error handling with connection to database.
 
-Make "id" primary key as to uniquely identifiying each record. The purpose is that 1: no two rows can have the same value, and 2: there is non-null - every row must hvae a value for the primary key. 
-
-Interesting stuff taking place in the schema - as we design 
-
-Drizzle allows us to make migrations based on the schema files.
+The next step is using Drizzle ORM as to define our schemas and avoid misspells and mistakes, as well as increase security and malicious injections. Drizzle also helps in keeping track of the database migrations.
 
 The object around the framework is to keep things together, basically creating a framework where the possibility of making the wrong code harder and harder.
 
 Schema file is basic for this assignment, but could be made more rigorous for the 
 
-
-Got stuck a bit trying to connect to database, it seemed to connect to postgres but my particular database didn't exist - which I wanted to have already in Docker so that Anders could launch it easily. 
+Got stuck a bit trying to connect to database. Or actually connecting wasn't an issue as it turned out, but that I had several instances of the postgres db running at the same time, which in turn made a specific table not show up. A bit surprised by the situation as I couldn't find out if it was my inexperience with postgres to be the problem, or simply the code itself. A few iterations with Claude and GPT made it apparent what the problem was, and I was free to continue. This is another proof of why it's relevant to have the code separated as much as possible, making testing easy.
 
 Used GPT and Claude to try to identify the problem and search for error. GPT didn't quite follow the logic, Claude did better and eventually brought my attention to the problem, summarized: 
 
